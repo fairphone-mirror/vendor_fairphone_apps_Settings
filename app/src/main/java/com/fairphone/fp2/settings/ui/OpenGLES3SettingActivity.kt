@@ -16,6 +16,8 @@
 
 package com.fairphone.fp2.settings.ui
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.fairphone.fp2.settings.R
@@ -32,5 +34,13 @@ class OpenGLES3SettingActivity : AppCompatActivity() {
                 .replace(R.id.container, OpenGLES3SettingFragment.newInstance())
                 .commitNow()
         }
+    }
+
+    companion object {
+        fun getNewIntent(context: Context) =
+            Intent(context, OpenGLES3SettingActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
     }
 }

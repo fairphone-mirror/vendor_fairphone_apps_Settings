@@ -1,0 +1,83 @@
+/*
+ * Copyright 2019 Fairphone B.V.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * 		http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.fairphone.fp2.settings.app
+
+import android.content.Context
+import android.preference.PreferenceManager
+import android.util.Log
+import java.io.File
+import java.io.IOException
+
+object Settings {
+
+    private const val EXPERIMENTAL_GLES3_PROPERTY_FILE = "/data/misc/fairphone/experimental_gles3"
+    private const val ERROR_READING_GLES3_SETTING =
+        "No choice stored regarding experimental OpenGL ES 3.0. Falling back to default (off)."
+    private const val ERROR_WRITING_GLES3_SETTING = "Error while writing ExperimentalGLES3 file."
+    private const val TAG = "OpenGLSetting"
+    private const val PREF_HAS_SHOWN_NOTIFICATION = "PREF_HAS_SHOWN_NOTIFICATION"
+
+    private val openGLES3PropertyFile: File
+        get() = File(EXPERIMENTAL_GLES3_PROPERTY_FILE)
+
+    /**
+     * Enable or disable experimental OpenGLES setting.
+     *
+     * @param enable:
+     */
+    fun enableOpenGL(enable: Boolean): Boolean {
+        val openGLFlag = if (enable) "1" else "0"
+        return try {
+            openGLES3PropertyFile.writeText(openGLFlag)
+            true
+        } catch (e: IOException) {
+            Log.e(
+                TAG,
+                ERROR_WRITING_GLES3_SETTING, e
+            )
+            false
+        }
+    }
+
+    /**
+     * @return true if experimental OpenGLES setting is enabled, false otherwise
+     */
+    fun isOpenGLEnabled(): Boolean {
+        return try {
+            val openGLFlag = openGLES3PropertyFile.readText()
+            openGLFlag == "1"
+        } catch (e: Exception) {
+            Log.e(
+                TAG,
+                ERROR_READING_GLES3_SETTING, e
+            )
+            false
+        }
+    }
+
+    fun hasShownNotification(context: Context): Boolean =
+        getSharedPrefs(context).getBoolean(PREF_HAS_SHOWN_NOTIFICATION, false)
+
+
+    fun setHasShownNotification(context: Context) {
+        val editor = getSharedPrefs(context).edit()
+        editor.putBoolean(PREF_HAS_SHOWN_NOTIFICATION, true)
+        editor.apply()
+    }
+
+    private fun getSharedPrefs(context: Context) =
+        PreferenceManager.getDefaultSharedPreferences(context)
+}

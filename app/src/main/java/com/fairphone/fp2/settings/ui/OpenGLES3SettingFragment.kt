@@ -25,12 +25,18 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import com.fairphone.fp2.settings.R
+import com.fairphone.fp2.settings.app.Settings
 import kotlinx.android.synthetic.main.main_fragment.*
 
 class OpenGLES3SettingFragment : Fragment() {
 
     private val viewModel: OpenGLES3SettingViewModel by lazy {
         ViewModelProviders.of(this).get(OpenGLES3SettingViewModel::class.java)
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        Settings.setHasShownNotification(requireContext())
     }
 
     override fun onCreateView(

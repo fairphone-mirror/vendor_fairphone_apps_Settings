@@ -18,25 +18,12 @@ package com.fairphone.fp2.settings.ui
 
 import android.content.Context
 import android.os.PowerManager
-import android.util.Log
 import androidx.lifecycle.ViewModel
-import java.io.File
-import java.io.IOException
+import com.fairphone.fp2.settings.app.Settings
 
 class OpenGLES3SettingViewModel : ViewModel() {
 
-    private val openGLES3PropertyFile: File
-        get() = File(EXPERIMENTAL_GLES3_PROPERTY_FILE)
-
-    fun isOpenGLEnabled(): Boolean {
-        return try {
-            val openGLFlag = openGLES3PropertyFile.readText()
-            openGLFlag == "1"
-        } catch (e: Exception) {
-            Log.e(TAG, ERROR_READING_GLES3_SETTING, e)
-            false
-        }
-    }
+    fun isOpenGLEnabled(): Boolean = Settings.isOpenGLEnabled()
 
     fun enableOpenGLES3AndRestart(enable: Boolean, context: Context) {
         if (enableOpenGL(enable)) {
@@ -44,27 +31,10 @@ class OpenGLES3SettingViewModel : ViewModel() {
         }
     }
 
-    private fun enableOpenGL(enable: Boolean): Boolean {
-        val openGLFlag = if (enable) "1" else "0"
-        return try {
-            openGLES3PropertyFile.writeText(openGLFlag)
-            true
-        } catch (e: IOException) {
-            Log.e(TAG, ERROR_WRITING_GLES3_SETTING, e)
-            false
-        }
-    }
+    private fun enableOpenGL(enable: Boolean): Boolean = Settings.enableOpenGL(enable)
 
     private fun restartPhone(context: Context) {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
         pm.reboot(null)
-    }
-
-    companion object {
-        const val EXPERIMENTAL_GLES3_PROPERTY_FILE = "/data/misc/fairphone/experimental_gles3"
-        const val ERROR_READING_GLES3_SETTING =
-            "No choice stored regarding experimental OpenGL ES 3.0. Falling back to default (off)."
-        const val ERROR_WRITING_GLES3_SETTING = "Error while writing ExperimentalGLES3 file."
-        const val TAG = "OpenGLSetting"
     }
 }
