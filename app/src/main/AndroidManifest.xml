@@ -19,6 +19,12 @@
     package="com.fairphone.fp2.settings"
     android:sharedUserId="android.uid.system">
 
+    <uses-permission
+        android:name="android.permission.REBOOT"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
     <application
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -27,6 +33,15 @@
         tools:ignore="GoogleAppIndexingWarning"
         android:allowBackup="false">
 
+        <activity
+            android:name=".ui.OpenGLES3SettingActivity"
+            android:label="@string/opengles3_setting_title"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>

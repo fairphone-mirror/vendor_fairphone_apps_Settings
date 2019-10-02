@@ -15,6 +15,20 @@
 
 <resources>
 
-    <string name="app_name">FP2Settings</string>
+    <string name="app_name">Fairphone Settings</string>
+
+    <string name="opengles3_setting_title">Enhanced 3D graphics support</string>
+
+    <string name="open_gl_setting_switch">Enable OpenGL ES 3.0</string>
+
+    <string name="open_gl_setting_explanation">OpenGL ES 3.0 improves support for 3D applications, including games and augmented reality, on the Fairphone 2.</string>
+
+    <string name="restart_phone_dialog_title" translatable="false">@string/opengles3_setting_title</string>
+    <string name="restart_phone_dialog_message">Please restart your phone to apply the new setting.</string>
+    <string name="restart">Restart</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="opengles3_disclaimer_title">Disclaimer</string>
+    <string name="opengles3_disclaimer_message">Fairphone 2 does not implement complete support for OpenGL ES 3.0 on Android 7, therefore it cannot be enabled by default. However, most apps and games will still run reliably with OpenGL ES 3.0 and benefit from the enhanced features.\n\nIn case of issues, please disable OpenGL ES 3.0 again.</string>
 
 </resources>
