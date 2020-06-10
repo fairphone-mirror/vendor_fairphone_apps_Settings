@@ -4,7 +4,7 @@
     <string name="cancel">Annuler</string>
     <string name="open_gl_setting_explanation">OpenGL ES 3.0 amméliore la compatibilité des application 3D telles que les jeux et la réalité augmentée sur Fairphone 2</string>
     <string name="open_gl_setting_switch">Activer OpenGL ES 3.0</string>
-    <string name="opengles3_disclaimer_message">OpenGL ES 3.0 est partiellement supporté par Fairphone 2 sur Android 7, par conséquent il ne peut etre activé par défaut. Cependant, la majorité des applications et jeux fonctionneront convenablement avec OpenGL ES 3.0 et bénéficieront des fonctionnalités amméliorées.\n\nEn cas de probléme, désactivez OpenGL ES 3.0.</string>
+    <string name="opengles3_disclaimer_message">OpenGL ES 3.0 est partiellement supporté par Fairphone 2 sur Android 9, par conséquent il ne peut etre activé par défaut. Cependant, la majorité des applications et jeux fonctionneront convenablement avec OpenGL ES 3.0 et bénéficieront des fonctionnalités amméliorées.\n\nEn cas de probléme, désactivez OpenGL ES 3.0.</string>
     <string name="opengles3_disclaimer_title">Avertissement</string>
     <string name="opengles3_notification_message">Appuyez pour activer OpenGL ES 3.0</string>
     <string name="restart">Redémarrer</string>

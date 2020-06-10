@@ -29,7 +29,7 @@
     <string name="cancel">Cancel</string>
 
     <string name="opengles3_disclaimer_title">Disclaimer</string>
-    <string name="opengles3_disclaimer_message">Fairphone 2 does not implement complete support for OpenGL ES 3.0 on Android 7, therefore it cannot be enabled by default. However, most apps and games will still run reliably with OpenGL ES 3.0 and benefit from the enhanced features.\n\nIn case of issues, please disable OpenGL ES 3.0 again.</string>
+    <string name="opengles3_disclaimer_message">Fairphone 2 does not implement complete support for OpenGL ES 3.0 on Android 9, therefore it cannot be enabled by default. However, most apps and games will still run reliably with OpenGL ES 3.0 and benefit from the enhanced features.\n\nIn case of issues, please disable OpenGL ES 3.0 again.</string>
     <string name="opengles3_notification_channel_id" translatable="false">1331</string>
     <string name="opengles3_notification_channel_name" translatable="false">settings</string>
     <string name="opengles3_notification_channel_description" translatable="false">settings</string>
