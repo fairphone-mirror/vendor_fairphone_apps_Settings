@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Fairphone B.V.
+ * Copyright 2019-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,7 +21,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.core.app.NotificationCompat
 import com.fairphone.fp2.settings.R
@@ -68,16 +67,12 @@ object NotificationDelegate {
         description: String,
         importance: Int = NotificationManager.IMPORTANCE_DEFAULT
     ) {
-        if (shouldCreateNotificationChannel()) {
-            val channel = NotificationChannel(channelId, name, importance).apply {
-                this.description = description
-            }
-            getNotificationManager(context).createNotificationChannel(channel)
+        val channel = NotificationChannel(channelId, name, importance).apply {
+            this.description = description
         }
+        getNotificationManager(context).createNotificationChannel(channel)
     }
 
     private fun getNotificationManager(context: Context): NotificationManager =
         context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
-    private fun shouldCreateNotificationChannel() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
 }
