@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Fairphone B.V.
+ * Copyright 2019-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,12 +23,21 @@ import java.io.IOException
 
 object Settings {
 
+    private const val BINARY_GETPROP = "/system/bin/getprop"
+    private const val BINARY_SETPROP = "/system/bin/setprop"
     private const val EXPERIMENTAL_GLES3_PROPERTY_FILE = "/data/misc/fairphone/experimental_gles3"
     private const val ERROR_READING_GLES3_SETTING =
         "No choice stored regarding experimental OpenGL ES 3.0. Falling back to default (off)."
     private const val ERROR_WRITING_GLES3_SETTING = "Error while writing ExperimentalGLES3 file."
-    private const val TAG = "OpenGLSetting"
-    private const val PREF_HAS_SHOWN_NOTIFICATION = "PREF_HAS_SHOWN_NOTIFICATION"
+    private const val HARDWARE_VIDEO_DEC_PROPERTY = "persist.fp2.use_qcom_hw_vdec"
+    private const val ERROR_READING_HWDEC_SETTING =
+            "Error while regarding hardware video decoding property. Falling back to default (off)."
+    private const val ERROR_WRITING_HWDEC_SETTING =
+            "Error while writing hardware video decoding property."
+    private const val TAG = "FairphoneSettings"
+    // Allow triggering the notification again when new settings are introduced.
+    private const val CURRENT_NOTIFICATION_VERSION = 2
+    private const val PREF_HAS_SHOWN_NOTIFICATION_VERSION = "PREF_HAS_SHOWN_NOTIFICATION_VERSION"
 
     private val openGLES3PropertyFile: File
         get() = File(EXPERIMENTAL_GLES3_PROPERTY_FILE)
@@ -38,7 +47,7 @@ object Settings {
      *
      * @param enable:
      */
-    fun enableOpenGL(enable: Boolean): Boolean {
+    fun enableOpenGLES30(enable: Boolean): Boolean {
         val openGLFlag = if (enable) "1" else "0"
         return try {
             openGLES3PropertyFile.writeText(openGLFlag)
@@ -53,12 +62,11 @@ object Settings {
     }
 
     /**
-     * @return true if experimental OpenGLES setting is enabled, false otherwise
+     * @return true if experimental OpenGL ES 3.0 setting is enabled, false otherwise
      */
-    fun isOpenGLEnabled(): Boolean {
+    fun isOpenGLES30Enabled(): Boolean {
         return try {
-            val openGLFlag = openGLES3PropertyFile.readText()
-            openGLFlag == "1"
+            openGLES3PropertyFile.readText().equals("1")
         } catch (e: Exception) {
             Log.e(
                 TAG,
@@ -68,16 +76,69 @@ object Settings {
         }
     }
 
+    /**
+     * Enable or disable experimental hardware video decoding
+     *
+     * @param enable:
+     */
+    fun enableHardwareVideoDec(enable: Boolean): Boolean {
+        val flag = if (enable) "1" else "0"
+        return try {
+            setSystemProperty(HARDWARE_VIDEO_DEC_PROPERTY, flag)
+            true
+        } catch (e: Exception) {
+            Log.e(
+                TAG,
+                ERROR_WRITING_HWDEC_SETTING, e
+            )
+            false
+        }
+    }
+
+    /**
+     * @return true if experimental hardware video decoding is enabled, false otherwise
+     */
+    fun isHardwareVideoDecEnabled(): Boolean {
+        return try {
+            getSystemProperty(HARDWARE_VIDEO_DEC_PROPERTY).equals("1")
+        } catch (e: Exception) {
+            Log.e(
+                TAG,
+                ERROR_READING_HWDEC_SETTING, e
+            )
+            false
+        }
+    }
+
     fun hasShownNotification(context: Context): Boolean =
-        getSharedPrefs(context).getBoolean(PREF_HAS_SHOWN_NOTIFICATION, false)
+        getSharedPrefs(context).getInt(PREF_HAS_SHOWN_NOTIFICATION_VERSION, 0) ==
+                CURRENT_NOTIFICATION_VERSION
 
 
     fun setHasShownNotification(context: Context) {
         val editor = getSharedPrefs(context).edit()
-        editor.putBoolean(PREF_HAS_SHOWN_NOTIFICATION, true)
+        editor.putInt(PREF_HAS_SHOWN_NOTIFICATION_VERSION, CURRENT_NOTIFICATION_VERSION)
         editor.apply()
     }
 
     private fun getSharedPrefs(context: Context) =
         PreferenceManager.getDefaultSharedPreferences(context)
+
+    private fun getSystemProperty(key: String): String {
+        val process = ProcessBuilder(BINARY_GETPROP, key)
+                .redirectOutput(ProcessBuilder.Redirect.PIPE)
+                .start()
+        val retVal = process.waitFor()
+        if (retVal != 0)
+            throw Exception("`getprop $key` exited with failure $retVal")
+        return process.inputStream.bufferedReader().readText().trim('\n')
+    }
+
+    private fun setSystemProperty(key: String, value: String) {
+        val process = ProcessBuilder(BINARY_SETPROP, key, value).start()
+        val retVal = process.waitFor()
+        if (retVal != 0)
+            throw Exception("`setprop $key $value` exited with failure $retVal")
+    }
+
 }

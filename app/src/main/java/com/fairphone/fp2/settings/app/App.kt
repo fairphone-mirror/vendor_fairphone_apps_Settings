@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Fairphone B.V.
+ * Copyright 2019-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,9 +28,9 @@ class App : Application() {
     private fun createNotificationChannel() {
         NotificationDelegate.createNotificationChannel(
             context = this,
-            channelId = getString(R.string.opengles3_notification_channel_id),
-            name = getString(R.string.opengles3_notification_channel_name),
-            description = getString(R.string.opengles3_notification_channel_description)
+            channelId = getString(R.string.notification_channel_id),
+            name = getString(R.string.notification_channel_name),
+            description = getString(R.string.notification_channel_description)
         )
     }
 }

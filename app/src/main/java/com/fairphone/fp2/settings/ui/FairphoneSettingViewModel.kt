@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Fairphone B.V.
+ * Copyright 2019-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,17 +21,20 @@ import android.os.PowerManager
 import androidx.lifecycle.ViewModel
 import com.fairphone.fp2.settings.app.Settings
 
-class OpenGLES3SettingViewModel : ViewModel() {
+class FairphoneSettingViewModel : ViewModel() {
 
-    fun isOpenGLEnabled(): Boolean = Settings.isOpenGLEnabled()
+    fun isOpenGLES30Enabled(): Boolean = Settings.isOpenGLES30Enabled()
+    fun isHwVideoDecEnabled(): Boolean = Settings.isHardwareVideoDecEnabled()
 
-    fun enableOpenGLES3AndRestart(enable: Boolean, context: Context) {
-        if (enableOpenGL(enable)) {
-            restartPhone(context)
-        }
+    fun applySettingsAndRestart(enableGLES30: Boolean, enableHwVdec: Boolean, context: Context) {
+        enableOpenGLES30(enableGLES30)
+        enableHwVdec(enableHwVdec)
+        restartPhone(context)
     }
 
-    private fun enableOpenGL(enable: Boolean): Boolean = Settings.enableOpenGL(enable)
+    private fun enableOpenGLES30(enable: Boolean): Boolean = Settings.enableOpenGLES30(enable)
+
+    private fun enableHwVdec(enable: Boolean): Boolean = Settings.enableHardwareVideoDec(enable)
 
     private fun restartPhone(context: Context) {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager

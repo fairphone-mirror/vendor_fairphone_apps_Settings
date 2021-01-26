@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Fairphone Instellingen</string>
-    <string name="opengles3_setting_title">Verbeterde 3D graphics ondersteuning</string>
     <string name="cancel">Annuleren</string>
-    <string name="open_gl_setting_explanation">OpenGL ES 3.0 zorgt ervoor dat 3D applicaties, inclusief games en augmented reality, correct werken op de Fairphone 2.</string>
     <string name="open_gl_setting_switch">Schakel OpenGL ES 3.0 in</string>
-    <string name="opengles3_disclaimer_title">Disclaimer</string>
+    <string name="disclaimer_title">Disclaimer</string>
     <string name="restart">Opnieuw starten</string>
-    <string name="opengles3_disclaimer_message">Fairphone 2 heeft geen volledige ondersteuning voor OpenGL ES 3.0 op Android 9, daarom kan het niet standaard ingeschakeld worden. Echter, de meeste apps en games werken prima met OpenGL ES 3.0 en profiteren van de verbeterde kenmerken.\n\nMochten er problemen zijn, schakel OpenGL ES 3.0 dan weer uit.</string>
-    <string name="opengles3_notification_message">Tik om OpenGL ES 3.0 in te schakelen</string>
-    <string name="restart_phone_dialog_message">Herstart je telefoon om de nieuwe instelling toe te passen.</string>
+    <string name="restart_to_apply_info_text">Herstart je telefoon om de nieuwe instellinge toe te passen.</string>
 </resources>

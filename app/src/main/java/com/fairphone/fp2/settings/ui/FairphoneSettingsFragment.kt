@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Fairphone B.V.
+ * Copyright 2019-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,18 +20,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.CompoundButton
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import com.fairphone.fp2.settings.R
 import com.fairphone.fp2.settings.app.Settings
 import kotlinx.android.synthetic.main.main_fragment.*
 
-class OpenGLES3SettingFragment : Fragment() {
+class FairphoneSettingsFragment : Fragment() {
 
-    private val viewModel: OpenGLES3SettingViewModel by lazy {
-        ViewModelProviders.of(this).get(OpenGLES3SettingViewModel::class.java)
+    private val viewModel: FairphoneSettingViewModel by lazy {
+        ViewModelProviders.of(this).get(FairphoneSettingViewModel::class.java)
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -51,34 +49,20 @@ class OpenGLES3SettingFragment : Fragment() {
     }
 
     private fun initButtons() {
-        switch_open_gl_setting.isChecked = viewModel.isOpenGLEnabled()
-        switch_open_gl_setting.setOnCheckedChangeListener(enableOpenGlListener)
+        switch_open_gl_setting.isChecked = viewModel.isOpenGLES30Enabled()
+        switch_hw_vdec_setting.isChecked = viewModel.isHwVideoDecEnabled()
+        button_apply_reboot.setOnClickListener {
+            onRestartPressed()
+        }
     }
 
-    private val enableOpenGlListener = { _: CompoundButton, isChecked: Boolean ->
-        showConfirmRestartDialog(isChecked)
-    }
-
-    private fun showConfirmRestartDialog(enableOpenGLES3: Boolean) {
-        AlertDialog.Builder(requireContext())
-            .setCancelable(false)
-            .setMessage(R.string.restart_phone_dialog_message)
-            .setNegativeButton(R.string.cancel) { _, _ -> onCancelPressed() }
-            .setPositiveButton(R.string.restart) { _, _ -> onRestartPressed(enableOpenGLES3) }
-            .show()
-    }
-
-    private fun onCancelPressed() {
-        switch_open_gl_setting.setOnCheckedChangeListener(null)
-        switch_open_gl_setting.toggle()
-        switch_open_gl_setting.setOnCheckedChangeListener(enableOpenGlListener)
-    }
-
-    private fun onRestartPressed(enableOpenGLES3: Boolean) {
-        viewModel.enableOpenGLES3AndRestart(enableOpenGLES3, requireContext())
+    private fun onRestartPressed() {
+        val enableGLES30 = switch_open_gl_setting.isChecked
+        val enableHwVdec = switch_hw_vdec_setting.isChecked
+        viewModel.applySettingsAndRestart(enableGLES30, enableHwVdec, requireContext())
     }
 
     companion object {
-        fun newInstance() = OpenGLES3SettingFragment()
+        fun newInstance() = FairphoneSettingsFragment()
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Fairphone B.V.
+ * Copyright 2019-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import android.util.Log
 import com.fairphone.fp2.settings.R
 import com.fairphone.fp2.settings.app.NotificationDelegate
 import com.fairphone.fp2.settings.app.Settings
-import com.fairphone.fp2.settings.ui.OpenGLES3SettingActivity
+import com.fairphone.fp2.settings.ui.FairphoneSettingsActivity
 
 class BootBroadcastReceiver : BroadcastReceiver() {
 
@@ -57,14 +57,14 @@ class BootBroadcastReceiver : BroadcastReceiver() {
         val pendingIntent = NotificationDelegate.buildPendingIntent(
             context,
             OPENGLES_NOTIFICATION_REQUEST_CODE,
-            OpenGLES3SettingActivity.getNewIntent(context)
+            FairphoneSettingsActivity.getNewIntent(context)
         )
         return NotificationDelegate.buildNotification(
             context = context,
-            channelId = context.getString(R.string.opengles3_notification_channel_id),
+            channelId = context.getString(R.string.notification_channel_id),
             iconResId = R.drawable.ic_3d_rotation_black_24dp,
-            title = context.getString(R.string.opengles3_notification_title),
-            message = context.getString(R.string.opengles3_notification_message),
+            title = context.getString(R.string.notification_title),
+            message = context.getString(R.string.notification_message),
             pendingIntent = pendingIntent,
             isPersistent = true
         )

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Fairphone B.V.
+ * Copyright 2019-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.fairphone.fp2.settings.R
 
-class OpenGLES3SettingActivity : AppCompatActivity() {
+class FairphoneSettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,14 +31,14 @@ class OpenGLES3SettingActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
-                .replace(R.id.container, OpenGLES3SettingFragment.newInstance())
+                .replace(R.id.container, FairphoneSettingsFragment.newInstance())
                 .commitNow()
         }
     }
 
     companion object {
         fun getNewIntent(context: Context) =
-            Intent(context, OpenGLES3SettingActivity::class.java).apply {
+            Intent(context, FairphoneSettingsActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                         Intent.FLAG_ACTIVITY_CLEAR_TASK
             }
