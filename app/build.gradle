@@ -8,8 +8,8 @@ android {
         applicationId "com.fairphone.fp2.settings"
         minSdkVersion android_min_sdk_version
         targetSdkVersion android_target_sdk_version
-        versionCode 101
-        versionName "1.1"
+        versionCode 102
+        versionName "1.2"
     }
     buildTypes {
         release {
