@@ -50,7 +50,6 @@ class FairphoneSettingsFragment : Fragment() {
 
     private fun initButtons() {
         switch_open_gl_setting.isChecked = viewModel.isOpenGLES30Enabled()
-        switch_hw_vdec_setting.isChecked = viewModel.isHwVideoDecEnabled()
         button_apply_reboot.setOnClickListener {
             onRestartPressed()
         }
@@ -58,8 +57,7 @@ class FairphoneSettingsFragment : Fragment() {
 
     private fun onRestartPressed() {
         val enableGLES30 = switch_open_gl_setting.isChecked
-        val enableHwVdec = switch_hw_vdec_setting.isChecked
-        viewModel.applySettingsAndRestart(enableGLES30, enableHwVdec, requireContext())
+        viewModel.applySettingsAndRestart(enableGLES30, requireContext())
     }
 
     companion object {

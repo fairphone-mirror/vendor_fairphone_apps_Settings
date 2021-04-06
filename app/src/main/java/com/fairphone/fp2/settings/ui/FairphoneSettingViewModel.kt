@@ -24,17 +24,13 @@ import com.fairphone.fp2.settings.app.Settings
 class FairphoneSettingViewModel : ViewModel() {
 
     fun isOpenGLES30Enabled(): Boolean = Settings.isOpenGLES30Enabled()
-    fun isHwVideoDecEnabled(): Boolean = Settings.isHardwareVideoDecEnabled()
 
-    fun applySettingsAndRestart(enableGLES30: Boolean, enableHwVdec: Boolean, context: Context) {
+    fun applySettingsAndRestart(enableGLES30: Boolean, context: Context) {
         enableOpenGLES30(enableGLES30)
-        enableHwVdec(enableHwVdec)
         restartPhone(context)
     }
 
     private fun enableOpenGLES30(enable: Boolean): Boolean = Settings.enableOpenGLES30(enable)
-
-    private fun enableHwVdec(enable: Boolean): Boolean = Settings.enableHardwareVideoDec(enable)
 
     private fun restartPhone(context: Context) {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager

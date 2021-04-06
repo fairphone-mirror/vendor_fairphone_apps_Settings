@@ -2,15 +2,11 @@
 <resources>
     <string name="app_name">Fairphone Einstellungen</string>
     <string name="fairphone_setting_title">Erweiterte Erweiterte Hardware-Funktionen</string>
-    <string name="cancel">Abbrechen</string>
     <string name="open_gl_setting_explanation">OpenGL ES 3.0 verbessert die Unterstützung für 3D-Anwendungen wie Spiele und Augmented Reality (AR) auf dem Fairphone 2.</string>
     <string name="open_gl_setting_switch">OpenGL ES 3.0 aktivieren</string>
-    <string name="disclaimer_message">Fairphone 2 unterstützt OpenGL ES 3.0 und hardware-beschleunigte Videowiedergabe nicht vollständig. Um Kompatibilitätsprobleme zu vermeiden sind beide Einstellungen standardmäßig deaktiviert. Die meisten Anwendungen und Spiele funktionieren jedoch zuverlässig mit beiden Einstellungen und profitieren von zusätzlichen Funktionen und verbesserter Leistung.  Falls Probleme auftreten, deaktiviere die Einstellungen wieder.</string>
+    <string name="disclaimer_message">Fairphone 2 untersützt OpenGL ES 3.0 auf Android 9 nicht vollständig, daher ist es standardmäßig deaktiviert. Die meisten Anwendungen und Spiele funktionieren jedoch zuverlässig mit OpenGL ES 3.0 und profitieren von den zusätzlichen Funktionen. Falls Probleme auftreten, deaktiviere OpenGL ES 3.0 wieder.</string>
     <string name="disclaimer_title">Hinweis</string>
-    <string name="notification_message">Tippe, um OpenGL ES 3.0 und beschleunigte Videowiedergabe zu aktivieren</string>
-    <string name="restart">Neu starten</string>
+    <string name="notification_message">Tippe, um OpenGL ES 3.0 zu aktivieren</string>
     <string name="restart_to_apply_info_text">Bitte starte dein Telefon neu um die Einstellungen zu übernehmen.</string>
-    <string name="hw_vdec_switch">Hardware-beschleunigte Videowiedergabe aktivieren</string>
-    <string name="hw_vdec_setting_explanation">Mit Hardware-Beschleunigung gibt das Fairphone 2 H.264 und MPEG2 Videos flüssiger wieder und benötigt weniger Energie.</string>
     <string name="apply_and_reboot">Anwenden und Neustarten</string>
 </resources>
