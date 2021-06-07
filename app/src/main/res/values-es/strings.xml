@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ajustes de Fairphone</string>
-    <string name="fairphone_setting_title">Sporte de gráficos 3D mejorado</string>
+    <string name="fairphone_settings_title">Funciones de hardware avanzadas</string>
     <string name="open_gl_setting_switch">Habilitar OpenGL ES 3.0</string>
     <string name="open_gl_setting_explanation">OpenGL ES 3.0 mejora la compatibilidad con aplicaciones 3D, incluidos juegos y realidad aumentada, en el Fairphone 2.</string>
+    <string name="gyroscope_setting_switch">Habilita el giroscopio</string>
+    <string name="gyroscope_setting_explanation">El giroscopio mide el índice de rotación del dispositivo, por ejemplo cuando tomas fotos panorámicas. El giroscopio del Fairphone 2 no es tan preciso como requiere Android 9, pero en la práctica funciona bien en la mayoría de los casos.</string>
     <string name="restart_to_apply_info_text">Por favor, reinicia tu teléfono para aplicar la nueva configuración.</string>
+    <string name="restart">Reiniciar</string>
+    <string name="cancel">Cancelar</string>
     <string name="disclaimer_title">Advertencia</string>
-    <string name="disclaimer_message">Fairphone 2 no implementa soporte completo para OpenGL ES 3.0 en Android 9, por lo tanto, no puede habilitarse de manera predeterminada. Sin embargo, la mayoría de aplicaciones y juegos seguirán funcionando de forma fiable con OpenGL ES 3.0 y se beneficiarán de las características mejoradas. En caso de problemas o malfuncionamiento, desactiva OpenGL ES 3.0 de nuevo.</string>
-    <string name="notification_message">Toca para habilitar OpenGL ES 3.0</string>
+    <string name="disclaimer_message">El Fairphone 2 no cumple todos los requisitos para usar OpenGL ES 3.0 y el giroscopio. Para prevenir problemas de compatibilidad, ambos ajustes estan deshabilitados por defecto. Sin embargo, la mayoría de las apps y juegos funcionarán correctamente con ambos ajustes habilitados y podrán beneficiarse de sus mejoras en funcionamiento y rendimiento. En caso de tener problemas, deshabilita los ajustes de nuevo.</string>
+    <string name="notification_message">Toca para habilitar OpenGL ES 3.0 y el giroscopio</string>
     <string name="apply_and_reboot">Aplicar cambios y reniciar</string>
 </resources>

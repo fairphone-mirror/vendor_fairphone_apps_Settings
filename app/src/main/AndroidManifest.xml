@@ -37,7 +37,7 @@
 
         <activity
             android:name=".ui.FairphoneSettingsActivity"
-            android:label="@string/fairphone_setting_title"
+            android:label="@string/fairphone_settings_title"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>

@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Fairphone Instellingen</string>
-    <string name="fairphone_setting_title">Verbeterde 3D graphics ondersteuning</string>
+    <string name="fairphone_settings_title">Verbeterde hardwarefuncties</string>
     <string name="open_gl_setting_switch">Schakel OpenGL ES 3.0 in</string>
     <string name="open_gl_setting_explanation">OpenGL ES 3.0 verbetert ondersteuning voor 3D-applicaties, waaronder games en augmented reality. Indien uitgeschakeld zijn applicaties beperkt tot OpenGL ES 2.0.</string>
+    <string name="gyroscope_setting_switch">Schakel gyroscoopsensor in</string>
+    <string name="gyroscope_setting_explanation">De gyroscoopsensor meet de rotatiesnelheid van het apparaat, bijvoorbeeld tijdens het maken van panoramafoto\'s. De gyroscoopsensor van de Fairphone 2 is niet zo nauwkeurig als vereist voor Android 9, maar werkt in de praktijk goed genoeg in de meeste gevallen.</string>
     <string name="restart_to_apply_info_text">Herstart je telefoon om de nieuwe instellinge toe te passen.</string>
+    <string name="restart">Opnieuw starten</string>
+    <string name="cancel">Annuleren</string>
     <string name="disclaimer_title">Disclaimer</string>
-    <string name="disclaimer_message">Fairphone 2 heeft geen volledige ondersteuning voor OpenGL ES 3.0 op Android 9, daarom kan het niet standaard ingeschakeld worden. Echter, de meeste apps en games werken prima met OpenGL ES 3.0 en profiteren van de verbeterde kenmerken. Mochten er problemen zijn, schakel OpenGL ES 3.0 dan weer uit.</string>
-    <string name="notification_message">Tik om OpenGL ES 3.0 in te schakelen</string>
+    <string name="disclaimer_message">Fairphone 2 heeft geen volledige ondersteuning voor OpenGL ES 3.0 en de gyroscoopsensor. Om compatibiliteitsproblemen te voorkomen zijn beide instellingen standaard uitgeschakeld. Echter, de meeste apps en games werken prima met beide instellingen ingeschakeld en profiteren van de verbeterde functies en prestaties. Bij problemen, schakel de instellingen weer uit.</string>
+    <string name="notification_message">Tik om OpenGL ES 3.0 en gyroscoopsensor in te schakelen</string>
     <string name="apply_and_reboot">Toepassen en opnieuw starten</string>
 </resources>

@@ -82,6 +82,41 @@
             app:layout_constraintTop_toBottomOf="@id/tv_open_gl_setting" />
 
         <TextView
+            android:id="@+id/tv_gyroscope_setting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/default_padding"
+            android:layout_marginTop="24dp"
+            android:text="@string/gyroscope_setting_switch"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_open_gl_explanation" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_gyroscope_setting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/default_padding"
+            android:textColor="#317EFC"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_gyroscope_setting"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:checked="true" />
+
+        <TextView
+            android:id="@+id/tv_gyroscope_explanation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/default_padding"
+            android:layout_marginTop="@dimen/default_padding"
+            android:layout_marginEnd="@dimen/default_padding"
+            android:autoLink="web"
+            android:text="@string/gyroscope_setting_explanation"
+            android:textAlignment="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_gyroscope_setting" />
+
+        <TextView
             android:id="@+id/reboot_info_message"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -90,7 +125,7 @@
             android:text="@string/restart_to_apply_info_text"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tv_open_gl_explanation" />
+            app:layout_constraintTop_toBottomOf="@+id/tv_gyroscope_explanation" />
 
         <Button
             android:id="@+id/button_apply_reboot"
