@@ -36,6 +36,11 @@ class FairphoneSettingsActivity : AppCompatActivity() {
         }
     }
 
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressed()
+        return true
+    }
+
     companion object {
         fun getNewIntent(context: Context) =
             Intent(context, FairphoneSettingsActivity::class.java).apply {
