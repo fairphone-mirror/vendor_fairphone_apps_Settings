@@ -16,7 +16,7 @@
 package com.fairphone.fp2.settings.app
 
 import android.content.Context
-import android.preference.PreferenceManager
+import androidx.preference.PreferenceManager
 import android.util.Log
 import java.io.File
 import java.io.IOException

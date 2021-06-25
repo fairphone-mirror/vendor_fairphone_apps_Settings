@@ -21,7 +21,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.fairphone.fp2.settings.R
 import com.fairphone.fp2.settings.app.Settings
 import kotlinx.android.synthetic.main.main_fragment.*
@@ -29,7 +29,7 @@ import kotlinx.android.synthetic.main.main_fragment.*
 class FairphoneSettingsFragment : Fragment() {
 
     private val viewModel: FairphoneSettingViewModel by lazy {
-        ViewModelProviders.of(this).get(FairphoneSettingViewModel::class.java)
+        ViewModelProvider(this).get(FairphoneSettingViewModel::class.java)
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
