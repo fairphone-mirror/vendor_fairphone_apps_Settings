@@ -22,18 +22,22 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.fairphone.fp2.settings.R
 import com.fairphone.fp2.settings.app.Settings
-import kotlinx.android.synthetic.main.main_fragment.*
+import com.fairphone.fp2.settings.databinding.MainFragmentBinding
 
 class FairphoneSettingsFragment : Fragment() {
+
+    private var _binding: MainFragmentBinding? = null
+    // This property is only valid between onCreateView and
+    // onDestroyView.
+    private val binding get() = _binding!!
 
     private val viewModel: FairphoneSettingViewModel by lazy {
         ViewModelProvider(this).get(FairphoneSettingViewModel::class.java)
     }
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         Settings.setHasShownNotification(requireContext())
     }
 
@@ -41,7 +45,16 @@ class FairphoneSettingsFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.main_fragment, container, false)
+    ): View? {
+        _binding = MainFragmentBinding.inflate(inflater, container, false)
+        val view = binding.root
+        return view
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 
     override fun onResume() {
         super.onResume()
@@ -49,14 +62,14 @@ class FairphoneSettingsFragment : Fragment() {
     }
 
     private fun initButtons() {
-        switch_open_gl_setting.isChecked = viewModel.isOpenGLES30Enabled()
-        button_apply_reboot.setOnClickListener {
+        binding.switchOpenGlSetting.isChecked = viewModel.isOpenGLES30Enabled()
+        binding.buttonApplyReboot.setOnClickListener {
             onRestartPressed()
         }
     }
 
     private fun onRestartPressed() {
-        val enableGLES30 = switch_open_gl_setting.isChecked
+        val enableGLES30 = binding.switchOpenGlSetting.isChecked
         viewModel.applySettingsAndRestart(enableGLES30, requireContext())
     }
 
