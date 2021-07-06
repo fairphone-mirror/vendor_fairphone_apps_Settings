@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Impostazioni Fairphone</string>
+    <string name="fairphone_setting_title">Funzioni 3D avanzate</string>
+    <string name="open_gl_setting_switch">Abilita OpenGL ES 3.0</string>
+    <string name="open_gl_setting_explanation">Con OpenGL ES 3.0 potrai usare più applicazioni 3D, come giochi e realtà aumentata. Se disabilitato, potrai usare solo applicazioni che supportano OpenGL ES 2.0.</string>
+    <string name="restart_to_apply_info_text">Riavvia il telefono per applicare le nuove impostazioni</string>
+    <string name="disclaimer_title">Avviso</string>
+    <string name="disclaimer_message">Il Fairphone 2 non soddisfa i requsiti minimi per OpenGL ES 3.0. Per prevenire problemi di compatibilità, l\'impostazione predefinita è che la funzione sia disattivata. Tuttavia, molte applicazioni non avranno problemi con OpenGL ES 3.0 abilitato, offrendoti invece più funzionalità e migliori prestazioni. In caso di problemi, disattiva nuovamente la funzione.</string>
+    <string name="notification_message">Tocca per abilitare OpenGL ES 3.0</string>
+    <string name="apply_and_reboot">Conferma i cambiamenti e riavvia</string>
+</resources>
