@@ -10,7 +10,9 @@
     <string name="restart">Riavvia</string>
     <string name="cancel">Annulla</string>
     <string name="disclaimer_title">Avviso</string>
-    <string name="disclaimer_message">Il Fairphone 2 non soddisfa i requsiti minimi per OpenGL ES 3.0 e il giroscopio. Per prevenire problemi di compatibilità, l\'impostazione predefinita per entrambi è che non siano attivi. Tuttavia, molte applicazioni non avranno problemi con entrambe le funzioni attivate, offrendoti invece più funzionalità e migliori prestazioni. In caso di problemi, disattiva nuovamente le funzioni.</string>
-    <string name="notification_message">Tocca per abilitare OpenGL ES 3.0 e il giroscopio</string>
+    <string name="disclaimer_message">Il Fairphone 2 non soddisfa i requsiti minimi per OpenGL ES 3.0, il giroscopio, e Bluetooth Low Energy. Per prevenire problemi di compatibilità con queste funzioni, le abbiamo disabilitate. Ma se vuoi puoi attivarle. Molte applicazioni non avranno problemi, offrendoti invece più opzioni e migliori prestazioni. In caso di problemi, disattiva nuovamente le funzioni.</string>
+    <string name="notification_message">Tocca per abilitare le funzioni aggiuntive</string>
     <string name="apply_and_reboot">Conferma i cambiamenti e riavvia</string>
+    <string name="bluetooth_le_setting_switch">Attiva Bluetooth Low Energy</string>
+    <string name="bluetooth_le_setting_explanation">La tecnologia Bluetooth Low Energy è utilizzata da alcuni dispositivi portatili, come gli orologi ed altri accessori digitali.</string>
 </resources>

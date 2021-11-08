@@ -20,24 +20,25 @@
     <string name="fairphone_settings_title">Enhanced hardware features</string>
 
     <string name="open_gl_setting_switch">Enable OpenGL ES 3.0</string>
-
     <string name="open_gl_setting_explanation">OpenGL ES 3.0 improves support for 3D applications, including games and augmented reality. If disabled, applications will be limited to OpenGL ES 2.0.</string>
 
     <string name="gyroscope_setting_switch">Enable gyroscope sensor</string>
-
     <string name="gyroscope_setting_explanation">The gyroscope sensor measures the rotation rate of the device, for example while taking panorama pictures. The Fairphone 2 gyroscope sensor is not as precise as required for Android 9, but in practice works well enough in most cases.</string>
+
+    <string name="bluetooth_le_setting_switch">Enable Bluetooth Low Energy</string>
+    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) is used by some peripherals, like wearables and other smart gadgets.</string>
 
     <string name="restart_to_apply_info_text">Please restart your phone to apply the new settings.</string>
     <string name="restart">Restart</string>
     <string name="cancel">Cancel</string>
 
     <string name="disclaimer_title">Disclaimer</string>
-    <string name="disclaimer_message">Fairphone 2 does not implement all features required for OpenGL ES 3.0 and the gyroscope sensor. To prevent compatibility issues, both settings are disabled by default. However, most apps and games will run reliably with both settings enabled and benefit from the enhanced features and performance. In case of issues, please disable the settings again.</string>
+    <string name="disclaimer_message">Fairphone 2 does not implement all features required for OpenGL ES 3.0, the gyroscope sensor and Bluetooth Low Energy. To prevent compatibility issues, those settings are disabled by default. However, most apps and games will run reliably with those settings enabled and benefit from the enhanced features and performance. In case of issues, please disable the settings again.</string>
     <string name="notification_channel_id" translatable="false">1331</string>
     <string name="notification_channel_name" translatable="false">settings</string>
     <string name="notification_channel_description" translatable="false">settings</string>
     <string name="notification_title" translatable="false">@string/fairphone_settings_title</string>
-    <string name="notification_message">Tap to enable OpenGL ES 3.0 and gyroscope sensor</string>
+    <string name="notification_message">Tap to enable additional features</string>
     <string name="apply_and_reboot">Apply and Reboot</string>
 
 </resources>

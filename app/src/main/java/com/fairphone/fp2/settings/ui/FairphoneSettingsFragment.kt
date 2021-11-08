@@ -64,6 +64,7 @@ class FairphoneSettingsFragment : Fragment() {
     private fun initButtons() {
         binding.switchOpenGlSetting.isChecked = viewModel.isOpenGLES30Enabled()
         binding.switchGyroscopeSetting.isChecked = viewModel.isGyroscopeEnabled()
+        binding.switchBluetoothLeSetting.isChecked = viewModel.isBluetoothLeEnabled()
         binding.buttonApplyReboot.setOnClickListener {
             onRestartPressed()
         }
@@ -72,7 +73,8 @@ class FairphoneSettingsFragment : Fragment() {
     private fun onRestartPressed() {
         val enableGLES30 = binding.switchOpenGlSetting.isChecked
         val enableGyroscope = binding.switchGyroscopeSetting.isChecked
-        viewModel.applySettingsAndRestart(enableGLES30, enableGyroscope, requireContext())
+        val enableBluetoothLe = binding.switchBluetoothLeSetting.isChecked
+        viewModel.applySettingsAndRestart(enableGLES30, enableGyroscope, enableBluetoothLe, requireContext())
     }
 
     companion object {

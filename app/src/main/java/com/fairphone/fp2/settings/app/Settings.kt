@@ -30,13 +30,18 @@ object Settings {
         "No choice stored regarding experimental OpenGL ES 3.0. Falling back to default (off)."
     private const val ERROR_WRITING_GLES3_SETTING = "Error while writing ExperimentalGLES3 file."
     private const val GYROSCOPE_PROPERTY = "persist.fp2.use_gyroscope"
+    private const val BLUETOOTH_LE_PROPERTY = "persist.fp2.use_bluetooth_le"
     private const val ERROR_READING_GYROSCOPE_SETTING =
-            "Error while regarding gyroscope property. Falling back to default (off)."
+            "Error while reading gyroscope property. Falling back to default (off)."
     private const val ERROR_WRITING_GYROSCOPE_SETTING =
-            "Error while writing gyroscope property."
+        "Error while writing gyroscope property."
+    private const val ERROR_READING_BLUETOOTH_LE_SETTING =
+        "Error while reading Bluetooth LE property. Falling back to default (off)."
+    private const val ERROR_WRITING_BLUETOOTH_LE_SETTING =
+        "Error while writing Bluetooth LE property."
     private const val TAG = "FairphoneSettings"
     // Allow triggering the notification again when new settings are introduced.
-    private const val CURRENT_NOTIFICATION_VERSION = 3
+    private const val CURRENT_NOTIFICATION_VERSION = 4
     private const val PREF_HAS_SHOWN_NOTIFICATION_VERSION = "PREF_HAS_SHOWN_NOTIFICATION_VERSION"
 
     private val openGLES3PropertyFile: File
@@ -105,6 +110,40 @@ object Settings {
             Log.e(
                 TAG,
                 ERROR_READING_GYROSCOPE_SETTING, e
+            )
+            false
+        }
+    }
+
+    /**
+     * Enable or disable experimental Bluetooth LE
+     *
+     * @param enable:
+     */
+    fun enableBluetoothLe(enable: Boolean): Boolean {
+        val flag = if (enable) "1" else "0"
+        return try {
+            setSystemProperty(BLUETOOTH_LE_PROPERTY, flag)
+            true
+        } catch (e: Exception) {
+            Log.e(
+                TAG,
+                ERROR_WRITING_BLUETOOTH_LE_SETTING, e
+            )
+            false
+        }
+    }
+
+    /**
+     * @return true if experimental Bluetooth LE is enabled, false otherwise
+     */
+    fun isBluetoothLeEnabled(): Boolean {
+        return try {
+            getSystemProperty(BLUETOOTH_LE_PROPERTY) == "1"
+        } catch (e: Exception) {
+            Log.e(
+                TAG,
+                ERROR_READING_BLUETOOTH_LE_SETTING, e
             )
             false
         }

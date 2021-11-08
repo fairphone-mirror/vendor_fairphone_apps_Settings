@@ -10,7 +10,9 @@
     <string name="restart">Redémarrer</string>
     <string name="cancel">Annuler</string>
     <string name="disclaimer_title">Avertissement</string>
-    <string name="disclaimer_message">Fairphone 2 n\'implémente pas toutes les fonctionnalités requises pour OpenGL ES 3.0 et le capteur gyroscopique. Pour éviter les problèmes de compatibilité, les deux paramètres sont désactivés par défaut. Cependant, la plupart des applications et des jeux fonctionneront de manière fiable avec les deux paramètres activés et bénéficieront des fonctionnalités et des performances améliorées. En cas de problème, veuillez désactiver à nouveau les paramètres.</string>
-    <string name="notification_message">Appuyer pour activer OpenGL ES 3.0 et le capteur gyroscopique</string>
+    <string name="disclaimer_message">Fairphone 2 n\'implémente pas toutes les fonctionnalités requises pour OpenGL ES 3.0, le capteur gyroscopique et le Bluetooth basse énergie (BE). Pour éviter les problèmes de compatibilité, ces paramètres sont désactivés par défaut. Cependant, la plupart des applications et des jeux fonctionneront de manière fiable avec ces paramètres activés et bénéficieront des fonctionnalités et des performances améliorées. En cas de problème, veuillez désactiver à nouveau les paramètres.</string>
+    <string name="notification_message">Appuyez pour activer des fonctionnalités supplémentaires</string>
     <string name="apply_and_reboot">Appliquer et redémarrer</string>
+    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (BE) est utilisé dans certains périphériques, tels que les appareils portables et autres gadgets intelligents.</string>
+    <string name="bluetooth_le_setting_switch">Activer Bluetooth Low Energy</string>
 </resources>

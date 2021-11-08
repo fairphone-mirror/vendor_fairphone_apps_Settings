@@ -25,16 +25,21 @@ class FairphoneSettingViewModel : ViewModel() {
 
     fun isOpenGLES30Enabled(): Boolean = Settings.isOpenGLES30Enabled()
     fun isGyroscopeEnabled(): Boolean = Settings.isGyroscopeEnabled()
+    fun isBluetoothLeEnabled(): Boolean = Settings.isBluetoothLeEnabled()
 
-    fun applySettingsAndRestart(enableGLES30: Boolean, enableGyroscope: Boolean, context: Context) {
+    fun applySettingsAndRestart(enableGLES30: Boolean, enableGyroscope: Boolean,
+                                enableBluetoothLe: Boolean, context: Context) {
         enableOpenGLES30(enableGLES30)
         enableGyroscope(enableGyroscope)
+        enableBluetoothLe(enableBluetoothLe)
         restartPhone(context)
     }
 
     private fun enableOpenGLES30(enable: Boolean): Boolean = Settings.enableOpenGLES30(enable)
 
     private fun enableGyroscope(enable: Boolean): Boolean = Settings.enableGyroscope(enable)
+
+    private fun enableBluetoothLe(enable: Boolean): Boolean = Settings.enableBluetoothLe(enable)
 
     private fun restartPhone(context: Context) {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager

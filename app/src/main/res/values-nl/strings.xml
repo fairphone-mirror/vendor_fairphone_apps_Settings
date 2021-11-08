@@ -10,7 +10,9 @@
     <string name="restart">Opnieuw starten</string>
     <string name="cancel">Annuleren</string>
     <string name="disclaimer_title">Disclaimer</string>
-    <string name="disclaimer_message">Fairphone 2 heeft geen volledige ondersteuning voor OpenGL ES 3.0 en de gyroscoopsensor. Om compatibiliteitsproblemen te voorkomen zijn beide instellingen standaard uitgeschakeld. Echter, de meeste apps en games werken prima met beide instellingen ingeschakeld en profiteren van de verbeterde functies en prestaties. Bij problemen, schakel de instellingen weer uit.</string>
-    <string name="notification_message">Tik om OpenGL ES 3.0 en gyroscoopsensor in te schakelen</string>
+    <string name="disclaimer_message">Fairphone 2 heeft geen volledige ondersteuning voor OpenGL ES 3.0, de gyroscoopsensor en Bluetooth Low Energy. Om compatibiliteitsproblemen te voorkomen zijn deze instellingen standaard uitgeschakeld. Echter, de meeste apps en games werken prima met de instellingen ingeschakeld en profiteren van de verbeterde functies en prestaties. Bij problemen, schakel de instellingen weer uit.</string>
+    <string name="notification_message">Tik om additionele functies in te schakelen</string>
     <string name="apply_and_reboot">Toepassen en opnieuw starten</string>
+    <string name="bluetooth_le_setting_switch">Schakel Bluetooth Low Energy in</string>
+    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) wordt gebruikt voor sommige randapparatuur, zoals wearables en andere slimme gadgets</string>
 </resources>
