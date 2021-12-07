@@ -33,7 +33,7 @@
     <string name="cancel">Cancel</string>
 
     <string name="disclaimer_title">Disclaimer</string>
-    <string name="disclaimer_message">Fairphone 2 does not implement all features required for OpenGL ES 3.0, the gyroscope sensor and Bluetooth Low Energy. To prevent compatibility issues, those settings are disabled by default. However, most apps and games will run reliably with those settings enabled and benefit from the enhanced features and performance. In case of issues, please disable the settings again.</string>
+    <string name="disclaimer_message">Fairphone 2 does not implement all features required for OpenGL ES 3.0, the gyroscope sensor and Bluetooth Low Energy. To prevent compatibility issues, these settings are disabled by default. However, most apps and games will run reliably with these settings enabled and benefit from the enhanced features and performance. In case of issues, please disable the settings again.</string>
     <string name="notification_channel_id" translatable="false">1331</string>
     <string name="notification_channel_name" translatable="false">settings</string>
     <string name="notification_channel_description" translatable="false">settings</string>

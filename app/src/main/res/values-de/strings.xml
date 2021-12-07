@@ -10,7 +10,7 @@
     <string name="restart">Neu starten</string>
     <string name="cancel">Abbrechen</string>
     <string name="disclaimer_title">Hinweis</string>
-    <string name="disclaimer_message">Fairphone 2 unterstützt OpenGL ES 3.0, das Gyroskop und Bluetooth Low Energy nicht vollständig. Um Kompatibilitätsprobleme zu vermeiden, sind diese Einstellungen standardmäßig deaktiviert. Die meisten Apps und Spiele funktionieren jedoch zuverlässig mit beiden Einstellungen und profitieren von zusätzlichen Funktionen und verbesserter Leistung. Falls Probleme auftreten, deaktiviere die Einstellungen bitte wieder.</string>
+    <string name="disclaimer_message">Fairphone 2 unterstützt OpenGL ES 3.0, das Gyroskop und Bluetooth Low Energy nicht vollständig. Um Kompatibilitätsprobleme zu vermeiden, sind diese Einstellungen standardmäßig deaktiviert. Die meisten Apps und Spiele funktionieren jedoch zuverlässig mit diesen Einstellungen und profitieren von zusätzlichen Funktionen und verbesserter Leistung. Falls Probleme auftreten, deaktiviere die Einstellungen bitte wieder.</string>
     <string name="notification_message">Tippe, um weitere Funktionen zu aktivieren</string>
     <string name="apply_and_reboot">Anwenden und Neustarten</string>
     <string name="bluetooth_le_setting_switch">Bluetooth Low Energy aktivieren</string>
