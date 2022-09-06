@@ -26,7 +26,7 @@
     <string name="gyroscope_setting_explanation">The gyroscope sensor measures the rotation rate of the device, for example while taking panorama pictures. The Fairphone 2 gyroscope sensor is not as precise as required for Android 9, but in practice works well enough in most cases.</string>
 
     <string name="bluetooth_le_setting_switch">Enable Bluetooth Low Energy</string>
-    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) is used by some peripherals, like wearables and other smart gadgets.</string>
+    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) is used by peripherals like wearables and other smart gadgets and apps like COVID-19 contact tracing apps.</string>
 
     <string name="restart_to_apply_info_text">Please restart your phone to apply the new settings.</string>
     <string name="restart">Restart</string>

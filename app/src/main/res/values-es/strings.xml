@@ -14,5 +14,5 @@
     <string name="notification_message">Toca para habilitar las funciones adicionales</string>
     <string name="apply_and_reboot">Aplicar cambios y reniciar</string>
     <string name="bluetooth_le_setting_switch">Activar Bluetooth de Baja Energía</string>
-    <string name="bluetooth_le_setting_explanation">Bluetooth de Baja Energía (BE) se usa en algunos periféricos, como wearables y otros Smart Gadgets.</string>
+    <string name="bluetooth_le_setting_explanation">Bluetooth de Baja Energía (BE) se usa en algunos periféricos, como wearables y otros Smart Gadgets, y applicaciones de rastreo de contactos de COVID-19.</string>
 </resources>

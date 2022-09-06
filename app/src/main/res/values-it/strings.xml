@@ -14,5 +14,5 @@
     <string name="notification_message">Tocca per abilitare le funzioni aggiuntive</string>
     <string name="apply_and_reboot">Conferma i cambiamenti e riavvia</string>
     <string name="bluetooth_le_setting_switch">Attiva Bluetooth Low Energy</string>
-    <string name="bluetooth_le_setting_explanation">La tecnologia Bluetooth Low Energy è utilizzata da alcuni dispositivi portatili, come gli orologi ed altri accessori digitali.</string>
+    <string name="bluetooth_le_setting_explanation">La tecnologia Bluetooth Low Energy è utilizzata da alcuni dispositivi portatili, come gli orologi ed altri accessori digitali, e applicazioni per il tracciamento dei contatti dei casi COVID-19.</string>
 </resources>

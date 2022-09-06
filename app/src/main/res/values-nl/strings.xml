@@ -14,5 +14,5 @@
     <string name="notification_message">Tik om additionele functies in te schakelen</string>
     <string name="apply_and_reboot">Toepassen en opnieuw starten</string>
     <string name="bluetooth_le_setting_switch">Schakel Bluetooth Low Energy in</string>
-    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) wordt gebruikt voor sommige randapparatuur, zoals wearables en andere slimme gadgets</string>
+    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) wordt gebruikt voor randapparatuur zoals wearables en andere slimme gadgets en apps voor bijvoorbeeld COVID-19 contactonderzoek.</string>
 </resources>

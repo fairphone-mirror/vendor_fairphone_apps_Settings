@@ -14,5 +14,5 @@
     <string name="notification_message">Tippe, um weitere Funktionen zu aktivieren</string>
     <string name="apply_and_reboot">Anwenden und Neustarten</string>
     <string name="bluetooth_le_setting_switch">Bluetooth Low Energy aktivieren</string>
-    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) wird für verschiedenes Zubehör benötigt, zum Beispiel Wearables und andere Smart Gadgets.</string>
+    <string name="bluetooth_le_setting_explanation">Bluetooth Low Energy (LE) wird für Zubehör benötigt, zum Beispiel Wearables und andere Smart Gadgets und Apps wie COVID-19 Kontaktverfolgungs-Apps.</string>
 </resources>
